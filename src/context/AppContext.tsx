@@ -13,7 +13,7 @@ import {
 interface AppContextType {
   drinks: DrinkEntry[];
   settings: UserSettings;
-  addDrink: (drinkTypeId: number) => void;
+  addDrink: (drinkTypeId: number, timestamp?: number) => void;
   removeDrink: (id: string) => void;
   updateSettings: (newSettings: Partial<UserSettings>) => void;
   clearAllDrinks: () => void;
@@ -53,7 +53,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }
   }, [settings, isHydrated]);
 
-  const addDrink = (drinkTypeId: number) => {
+  const addDrink = (drinkTypeId: number, timestamp?: number) => {
     const drinkType = getDrinkById(drinkTypeId);
     if (!drinkType) {
       console.error(`Drink with ID ${drinkTypeId} not found`);
@@ -65,7 +65,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       drinkTypeId: drinkType.id,
       name: drinkType.name,
       caffeineMg: drinkType.caffeineMg,
-      timestamp: Date.now(),
+      timestamp: timestamp ?? Date.now(), // Use provided timestamp or current time
     };
 
     setDrinks((prev) => [...prev, newDrink]);
